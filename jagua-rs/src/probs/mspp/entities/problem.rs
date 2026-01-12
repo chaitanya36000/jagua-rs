@@ -168,6 +168,12 @@ impl MSPProblem {
                 .for_each(|(id, demand)| {
                     *demand = self.instance.item_qty(id);
                 });
+
+            for layout in self.layouts.values() {
+                for pi in layout.placed_items.values() {
+                    self.item_demand_qtys[pi.item_id] -= 1;
+                }
+            }
         }
 
         debug_assert!(problem_matches_solution(self, solution));
